@@ -1,0 +1,163 @@
+/* ===== Chorely — design tokens & base ===== */
+:root{
+  /* canvas / surfaces — warm neutrals */
+  --bg: oklch(0.972 0.008 90);
+  --bg-2: oklch(0.955 0.010 85);
+  --surface: oklch(0.995 0.004 95);
+  --surface-2: oklch(0.978 0.006 90);
+  --ink: oklch(0.30 0.018 60);
+  --ink-2: oklch(0.45 0.016 60);
+  --muted: oklch(0.60 0.014 65);
+  --line: oklch(0.915 0.010 80);
+  --line-2: oklch(0.875 0.012 80);
+
+  /* child signature colors */
+  --coral: oklch(0.66 0.16 14);
+  --coral-ink: oklch(0.46 0.15 16);
+  --coral-soft: oklch(0.945 0.035 16);
+  --coral-soft-2: oklch(0.905 0.055 16);
+
+  --teal: oklch(0.68 0.115 205);
+  --teal-ink: oklch(0.50 0.10 210);
+  --teal-soft: oklch(0.948 0.030 205);
+  --teal-soft-2: oklch(0.905 0.045 205);
+
+  /* parent / system accent */
+  --grape: oklch(0.60 0.15 300);
+  --grape-soft: oklch(0.95 0.03 300);
+
+  /* day-status */
+  --ok: oklch(0.70 0.15 150);
+  --ok-soft: oklch(0.93 0.05 150);
+  --warn: oklch(0.80 0.13 88);
+  --warn-soft: oklch(0.95 0.06 88);
+  --miss: oklch(0.66 0.16 27);
+  --miss-soft: oklch(0.94 0.05 27);
+  --sun: oklch(0.83 0.13 82);
+
+  --r-xs: 8px;
+  --r-sm: 12px;
+  --r: 18px;
+  --r-lg: 26px;
+  --r-xl: 34px;
+
+  --sh-sm: 0 1px 2px oklch(0.3 0.02 60 / 0.06), 0 2px 6px oklch(0.3 0.02 60 / 0.05);
+  --sh: 0 2px 6px oklch(0.3 0.02 60 / 0.06), 0 12px 28px oklch(0.3 0.02 60 / 0.08);
+  --sh-lg: 0 8px 24px oklch(0.3 0.02 60 / 0.10), 0 30px 60px oklch(0.3 0.02 60 / 0.12);
+
+  --font-display: 'Fredoka', system-ui, sans-serif;
+  --font-body: 'Nunito', system-ui, sans-serif;
+}
+
+*{ box-sizing: border-box; }
+html,body{ margin:0; padding:0; }
+body{
+  font-family: var(--font-body);
+  color: var(--ink);
+  background:
+    radial-gradient(1200px 700px at 12% -8%, oklch(0.96 0.03 16 / 0.45), transparent 60%),
+    radial-gradient(1100px 650px at 92% 4%, oklch(0.95 0.03 205 / 0.5), transparent 60%),
+    var(--bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  min-height: 100vh;
+}
+h1,h2,h3,h4{ font-family: var(--font-display); font-weight: 600; margin:0; letter-spacing: 0.1px; line-height: 1.18; }
+button{ font-family: inherit; cursor: pointer; }
+::selection{ background: var(--sun); color: var(--ink); }
+
+/* ---------- App shell (replaces the prototype browser/device frame) ---------- */
+/* The real app is routed by URL path and responsive via media queries — the
+   prototype's .win / .device-* frames are intentionally NOT ported. The shell
+   is a centered surface card that grows to fill mobile viewports. */
+.app-shell{
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 28px 20px 48px;
+}
+.app-surface{
+  width: 100%;
+  max-width: 1180px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--sh-lg);
+  overflow: hidden;
+  position: relative;
+}
+@media (max-width: 760px){
+  .app-shell{ padding: 0; }
+  .app-surface{
+    border-radius: 0;
+    border: 0;
+    min-height: 100vh;
+    box-shadow: none;
+    max-width: none;
+  }
+}
+
+/* ---------- generic bits (ported verbatim) ---------- */
+.pill{ border-radius:999px; }
+.card{ background: var(--surface); border:1px solid var(--line); border-radius: var(--r); box-shadow: var(--sh-sm); }
+.btn{
+  border:0; border-radius: 999px; font-weight: 800; font-size: 15px;
+  padding: 12px 22px; display:inline-flex; align-items:center; gap: 9px;
+  background: var(--ink); color: white; transition: transform .12s ease, box-shadow .15s, background .15s, filter .15s;
+  box-shadow: var(--sh-sm);
+}
+.btn:hover{ transform: translateY(-1px); filter: brightness(1.04); }
+.btn:active{ transform: translateY(0); }
+.btn.ghost{ background: var(--surface); color: var(--ink); border:1px solid var(--line-2); box-shadow:none; }
+.btn.ghost:hover{ background: var(--surface-2); }
+.btn.sm{ font-size: 13.5px; padding: 9px 16px; }
+.btn[disabled]{ opacity: .45; cursor: not-allowed; transform:none; filter:none; }
+
+.chip{
+  display:inline-flex; align-items:center; gap:7px;
+  border-radius:999px; padding: 6px 13px; font-weight: 800; font-size: 13px;
+  background: var(--surface-2); color: var(--ink-2); border:1px solid var(--line);
+}
+
+.avatar{
+  display:inline-flex; align-items:center; justify-content:center;
+  border-radius: 50%; font-family: var(--font-display); font-weight: 600;
+  color: white; flex: none; box-shadow: inset 0 -3px 8px oklch(0.2 0.05 20 / .14);
+}
+
+/* emoji glyph tile */
+.glyph{
+  display:inline-flex; align-items:center; justify-content:center;
+  border-radius: var(--r-sm); background: var(--surface-2);
+  border: 1px solid var(--line); line-height: 1;
+}
+
+/* keypad (parent PIN gate) */
+.keypad{
+  height:72px; border-radius:20px; border:1px solid var(--line); background:var(--surface);
+  font-family:var(--font-display); font-weight:600; font-size:26px; color:var(--ink);
+  box-shadow:var(--sh-sm); transition:all .12s;
+}
+.keypad:hover{ background:var(--surface-2); transform:translateY(-1px); }
+.keypad:active{ transform:scale(.95); }
+
+/* catalog / rewards stepper */
+.step{
+  width:28px; height:28px; border-radius:9px; border:1px solid var(--line-2);
+  background:var(--surface); font-weight:800; font-size:15px; color:var(--ink); cursor:pointer;
+}
+.step:hover{ background:var(--surface-2); }
+
+/* scrollable surfaces keep the prototype's slim scrollbar feel */
+.app-surface ::-webkit-scrollbar{ width: 10px; height: 10px; }
+.app-surface ::-webkit-scrollbar-thumb{ background: var(--line-2); border-radius: 999px; border: 3px solid var(--surface); }
+
+.fade-up{ animation: fadeUp .4s cubic-bezier(.2,.7,.3,1) both; }
+@keyframes fadeUp{ from{ transform: translateY(9px);} to{ transform:none;} }
+@keyframes pop{ 0%{transform:scale(.6); opacity:0;} 60%{transform:scale(1.12);} 100%{transform:scale(1); opacity:1;} }
+@keyframes floaty{ 0%,100%{ transform: translateY(0);} 50%{ transform: translateY(-6px);} }
+@keyframes shake{ 0%,100%{transform:translateX(0)} 20%,60%{transform:translateX(-8px)} 40%,80%{transform:translateX(8px)} }
+
+@media (prefers-reduced-motion: reduce){
+  *{ animation-duration: .001ms !important; transition-duration: .001ms !important; }
+}

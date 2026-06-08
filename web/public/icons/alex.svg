@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#3aa3b0"/>
+  <text x="256" y="256" font-family="Fredoka, system-ui, sans-serif" font-weight="600"
+    font-size="280" fill="#ffffff" text-anchor="middle" dominant-baseline="central">A</text>
+</svg>

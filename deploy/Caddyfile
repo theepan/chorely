@@ -1,0 +1,7 @@
+# Example Caddyfile: terminate TLS and reverse-proxy to Chorely on loopback.
+# Replace chorely.example.com with your domain. Caddy gets a certificate
+# automatically over HTTP/TLS-ALPN; for a split-horizon or internal host, use a
+# DNS challenge instead.
+chorely.example.com {
+	reverse_proxy 127.0.0.1:8080
+}

@@ -1,0 +1,9 @@
+.DS_Store
+bin/
+web/node_modules/
+web/dist/
+internal/api/dist/*
+!internal/api/dist/index.html
+*.env
+.env
+.gstack/

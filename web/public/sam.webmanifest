@@ -1,0 +1,24 @@
+{
+  "name": "Sam's Chores",
+  "short_name": "Sam",
+  "start_url": "/sam",
+  "scope": "/sam",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#3aa3b0",
+  "background_color": "#faf7f2",
+  "icons": [
+    {
+      "src": "/icons/sam-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/sam-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

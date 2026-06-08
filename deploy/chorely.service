@@ -1,0 +1,17 @@
+# /etc/systemd/system/chorely.service
+[Unit]
+Description=Chorely — family chore-tracking PWA server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=chorely
+WorkingDirectory=/opt/chorely
+EnvironmentFile=/etc/chorely/app.env
+ExecStart=/opt/chorely/chorely serve
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
